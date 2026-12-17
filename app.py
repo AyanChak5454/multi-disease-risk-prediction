@@ -14,6 +14,42 @@ from src.data_prep import load_clean
 from src.explain import explain, make_explainer, top_factors
 
 st.set_page_config(page_title="Multi-Disease Risk Prediction", page_icon="🩺", layout="wide")
+st.markdown("""
+<style>
+.stApp {
+    background: #F3F8FC;
+}
+
+[data-testid="stSidebar"] {
+    background: #E5F0F8;
+}
+
+h1, h2, h3 {
+    color: #173B5E;
+}
+
+.stButton > button {
+    background-color: #087E8B;
+    color: white;
+    border-radius: 10px;
+    border: none;
+    padding: 10px 22px;
+    font-weight: 600;
+}
+
+.stButton > button:hover {
+    background-color: #06636D;
+    color: white;
+}
+
+[data-testid="stMetric"] {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #DCE8F1;
+}
+</style>
+""", unsafe_allow_html=True)
 
 MODEL_NAMES = ["Logistic Regression", "Random Forest", "XGBoost"]
 
