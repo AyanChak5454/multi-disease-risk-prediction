@@ -1,11 +1,3 @@
-"""
-app.py - Streamlit web app for the Explainable Multi-Disease Risk Prediction System.
-
-Run:  streamlit run app.py
-Then open the link it prints (usually http://localhost:8501).
-
-The app does not train anything. It loads the models saved by `python -m src.train`.
-"""
 import json
 import math
 
@@ -90,8 +82,7 @@ model_name = st.sidebar.selectbox("Model", MODEL_NAMES, index=MODEL_NAMES.index(
 if model_name == default_model:
     st.sidebar.caption("✅ Best model for this disease")
 st.sidebar.markdown("---")
-st.sidebar.warning("Educational project only. This tool is **not** a medical diagnosis. "
-                   "Please consult a doctor about any health concern.")
+st.sidebar.caption("Academic Project | Experimental Predictions")
 
 cfg = DISEASES[disease]
 bundle, explainer = load_bundle(disease, model_name)
@@ -100,17 +91,13 @@ if bundle is None:
     st.stop()
 
 st.title(f"{cfg['title']} risk prediction")
-st.caption(f"Data: {cfg['source']}. Model: {model_name}.")
 
-tab_predict, tab_perf, tab_global, tab_about = st.tabs(
-    ["🔮 Predict & explain", "📊 Model performance", "🌍 What drives risk", "ℹ️ About the data"])
-
+tab_predict, tab_perf, tab_global = st.tabs(
+    ["🔮 Predict & explain", "📊 Model performance", "🌍 What drives risk"])
 # ---------------------------------------------------------------- predict
 with tab_predict:
     st.subheader("Enter patient details")
-    preset_name = st.radio("Start the form from", list(presets(disease)), horizontal=True,
-                           help="Fills every box with the median values from the dataset. "
-                                "Then change any value you like.")
+    preset_name = list(presets(disease))[0]
     start = presets(disease)[preset_name]
     values = {}
     with st.form("patient"):
@@ -183,11 +170,3 @@ with tab_global:
         if p.exists():
             col.image(str(p), caption=cap)
 
-# ---------------------------------------------------------------- about
-with tab_about:
-    st.markdown(f"**Source:** [{cfg['source']}]({cfg['url']})")
-    st.markdown(f"- Training rows: {bundle['train_rows']:,}  \n- Test rows: {bundle['test_rows']:,}  \n"
-                f"- Share of patients with the disease: {bundle['positive_rate']*100:.1f}%")
-    st.markdown("**Inputs used by the model**")
-    st.table(pd.DataFrame({"Column": list(cfg["features"]),
-                           "Meaning": [f["label"] for f in cfg["features"].values()]}))
