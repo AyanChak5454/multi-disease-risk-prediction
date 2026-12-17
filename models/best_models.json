@@ -1,1 +1,8 @@
-
+{
+  "heart": "Logistic Regression",
+  "kidney": "Logistic Regression",
+  "diabetes": "XGBoost",
+  "liver": "Random Forest",
+  "maternal": "XGBoost",
+  "thyroid": "Random Forest"
+}
